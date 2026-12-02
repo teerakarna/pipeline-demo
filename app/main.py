@@ -1,5 +1,4 @@
 """Live pipeline demo: a tiny voting page. One file, on purpose."""
-
 import os
 import socket
 import sqlite3
@@ -8,7 +7,7 @@ import time
 from flask import Flask, abort, jsonify, render_template, request
 
 # The live change in the talk is this one line.
-BUTTON_COLOUR = "green"
+BUTTON_COLOUR = "blue"
 ALLOWED_COLOURS = ["blue", "green", "orange", "purple"]
 REACTIONS = ["clap", "fire", "mind-blown"]
 
@@ -16,7 +15,7 @@ VERSION = os.environ.get("APP_VERSION", "v1")
 POD = os.environ.get("HOSTNAME") or socket.gethostname()
 DB_PATH = os.environ.get("DB_PATH", "demo.db")
 ONLINE_WINDOW = 6  # seconds: a browser counts as connected if seen this recently
-MIN_GAP = 0.3  # seconds between actions from one browser (per copy)
+MIN_GAP = 0.3      # seconds between actions from one browser (per copy)
 
 app = Flask(__name__)
 _last_action = {}
@@ -37,9 +36,7 @@ def db():
 
 
 def client_id():
-    cid = request.args.get("cid") or (request.get_json(silent=True) or {}).get(
-        "cid", ""
-    )
+    cid = request.args.get("cid") or (request.get_json(silent=True) or {}).get("cid", "")
     cid = str(cid)[:40]
     if not cid:
         abort(400)
@@ -77,14 +74,8 @@ def state(con):
 
 @app.get("/")
 def index():
-    return render_template(
-        "index.html",
-        colours=ALLOWED_COLOURS,
-        reactions=REACTIONS,
-        colour=BUTTON_COLOUR,
-        version=VERSION,
-        pod=POD,
-    )
+    return render_template("index.html", colours=ALLOWED_COLOURS, reactions=REACTIONS,
+                           colour=BUTTON_COLOUR, version=VERSION, pod=POD)
 
 
 @app.get("/screen")
