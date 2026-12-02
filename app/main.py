@@ -7,7 +7,7 @@ import time
 from flask import Flask, abort, jsonify, render_template, request
 
 # The live change in the talk is this one line.
-BUTTON_COLOUR = "blue"
+BUTTON_COLOUR = "pink"
 ALLOWED_COLOURS = ["blue", "green", "orange", "purple"]
 REACTIONS = ["clap", "fire", "mind-blown"]
 
