@@ -5,6 +5,7 @@ REPO=${REPO:-https://github.com/teerakarna/pipeline-demo}
 IMAGE=${IMAGE:-ghcr.io/teerakarna/pipeline-demo}
 MANIFEST=${MANIFEST:-/opt/pipeline-demo/k8s/app.yaml}
 KUBECTL=${KUBECTL:-kubectl}
+PULL=${PULL:-k3s crictl pull}
 EVERY=${EVERY:-5}
 TIMEOUT=${TIMEOUT:-120}
 
@@ -19,6 +20,9 @@ while true; do
   if [ -n "$want" ] && [ "$want" != "$have" ]; then
     say "wanted $want, running ${have:-nothing}: deploying"
     [ -z "$have" ] && $KUBECTL apply -f "$MANIFEST"
+    # A reset reuses version numbers, so a tag already on this machine can be an older image.
+    # Fetch it again first; if that fails, carry on with whatever is here.
+    $PULL "$IMAGE:$want" >/dev/null || say "could not refresh $want, using the local copy if there is one"
     $KUBECTL set image deploy/pipeline-demo app="$IMAGE:$want"
     if $KUBECTL rollout status deploy/pipeline-demo --timeout="${TIMEOUT}s"; then
       say "$want is live"
