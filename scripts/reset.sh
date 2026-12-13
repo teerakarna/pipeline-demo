@@ -65,7 +65,11 @@ fi
 
 say "5/5 clear votes and counts, then check what is live"
 if [ -r "$TOKEN_FILE" ]; then
-  run curl -fsS -X POST -H "X-Reset-Token: $(cat "$TOKEN_FILE")" "$URL/admin/reset"; echo
+  if [ -n "$DRY" ]; then
+    echo "   [dry-run] curl -X POST $URL/admin/reset with the token from $TOKEN_FILE"
+  else
+    curl -fsS -X POST -H "X-Reset-Token: $(cat "$TOKEN_FILE")" "$URL/admin/reset"; echo
+  fi
 else
   echo "   no token at $TOKEN_FILE: votes not cleared"
 fi
