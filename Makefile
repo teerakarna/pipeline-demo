@@ -1,4 +1,4 @@
-.PHONY: test run image
+.PHONY: test run image reset
 
 test:  ## run the tests
 	.venv/bin/pytest -q
