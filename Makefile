@@ -8,3 +8,6 @@ run:  ## serve the site on localhost:5000, reloads on save
 
 image:  ## build the container image locally (Colima must be running)
 	docker build --build-arg APP_VERSION=dev -t pipeline-demo:dev .
+
+reset:  ## put the demo back to its starting state after a run (see scripts/reset.sh)
+	scripts/reset.sh -y
